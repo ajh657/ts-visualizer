@@ -161,13 +161,6 @@
 		font-size: 13px;
 	}
 
-	header label {
-		display: grid;
-		gap: 6px;
-		color: #91a4be;
-		font-size: 11px;
-	}
-
 	.tailnet-badge {
 		padding: 9px 12px;
 		border: 1px solid #263852;
