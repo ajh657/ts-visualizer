@@ -10,6 +10,7 @@ A SvelteKit dashboard that visualizes Tailscale devices and the ACL rules and ta
    - `TAILSCALE_OAUTH_CLIENT_ID` and `TAILSCALE_OAUTH_CLIENT_SECRET` are the OAuth client credentials.
    - `TAILSCALE_TAILNETS` is an optional comma-separated list of tailnet names. If omitted, the app requests the tailnets visible to the OAuth client. An OAuth client only grants access to the tailnets authorized for that client.
    - `TAILSCALE_OAUTH_SCOPES` optionally overrides the requested scopes. The default is `devices:core:read policy_file:read`.
+   - `TAILSCALE_DEBUG=true` enables server-side request timing/status and sanitized result-summary logs. Tokens, credentials, device data, and policy contents are never logged.
 
 Install dependencies and run the app with Node.js 22 or later:
 
