@@ -5,6 +5,13 @@ import {
 	sanitizeEndpoint,
 	summarizeResult
 } from '../src/lib/server/tailscale-logging.ts';
+import { tailscaleApiHeaders } from '../src/lib/server/tailscale-api.ts';
+
+test('requests JSON from the Tailscale API', () => {
+	const headers = tailscaleApiHeaders('access-token');
+	assert.equal(headers.accept, 'application/json');
+	assert.equal(headers.authorization, ['Bearer', 'access-token'].join(' '));
+});
 
 test('redacts tailnet names from request endpoints', () => {
 	assert.equal(

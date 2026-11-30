@@ -26,7 +26,6 @@
 		"vite": "^8.3.8"
 	},
 	"dependencies": {
-		"@xyflow/svelte": "^2.0.3",
-		"json5": "^2.2.3"
+		"@xyflow/svelte": "^2.0.3"
 	}
 }

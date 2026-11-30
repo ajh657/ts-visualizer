@@ -6,6 +6,7 @@ import {
 } from '$app/env/private';
 import type { Tailnet } from '#lib/visualization';
 import { logTailscaleRequest } from '#lib/server/tailscale-logging';
+import { tailscaleApiHeaders } from '#lib/server/tailscale-api';
 import { DEFAULT_TAILNET, defaultTailnetPath } from '#lib/server/tailnet-paths';
 
 const API_BASE = 'https://api.tailscale.com/api/v2';
@@ -77,7 +78,7 @@ async function getJson<T>(path: string, token: string): Promise<T> {
 	const startedAt = performance.now();
 	try {
 		const response = await fetch(`${API_BASE}${path}`, {
-			headers: { authorization: 'Bearer ' + token },
+			headers: tailscaleApiHeaders(token),
 			signal: AbortSignal.timeout(15_000)
 		});
 		if (!response.ok) {
