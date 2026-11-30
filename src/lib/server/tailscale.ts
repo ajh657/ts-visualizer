@@ -2,11 +2,11 @@ import {
 	TAILSCALE_OAUTH_CLIENT_ID,
 	TAILSCALE_OAUTH_CLIENT_SECRET,
 	TAILSCALE_OAUTH_SCOPES,
-	TAILSCALE_TAILNETS,
 	TAILSCALE_DEBUG
 } from '$app/env/private';
 import type { Tailnet } from '#lib/visualization';
 import { logTailscaleRequest } from '#lib/server/tailscale-logging';
+import { DEFAULT_TAILNET, defaultTailnetPath } from '#lib/server/tailnet-paths';
 
 const API_BASE = 'https://api.tailscale.com/api/v2';
 const DEFAULT_SCOPES = 'devices:core:read policy_file:read';
@@ -111,31 +111,14 @@ async function getJson<T>(path: string, token: string): Promise<T> {
 	}
 }
 
-type TailnetResponse = string[] | { tailnets?: Array<string | { name?: string; displayName?: string }> };
 type DeviceResponse = { devices?: Tailnet['devices'] } | Tailnet['devices'];
 
-export async function getTailnets(): Promise<Tailnet[]> {
+export async function getTailnet(): Promise<Tailnet> {
 	const token = await getAccessToken();
-	const configuredNames = TAILSCALE_TAILNETS?.split(',').map((name) => name.trim()).filter(Boolean);
-	const response = configuredNames?.length
-		? configuredNames
-		: await getJson<TailnetResponse>('/tailnets', token).then((result) =>
-				Array.isArray(result) ? result : (result.tailnets ?? [])
-			);
-	const names = response
-		.map((item) => (typeof item === 'string' ? { name: item } : item))
-		.filter((item): item is { name: string; displayName?: string } => Boolean(item.name));
-
-	return Promise.all(
-		names
-			.map(async ({ name, displayName }) => {
-				const pathName = encodeURIComponent(name);
-				const [deviceResponse, policy] = await Promise.all([
-					getJson<DeviceResponse>(`/tailnet/${pathName}/devices`, token),
-					getJson<Tailnet['policy']>(`/tailnet/${pathName}/acl`, token)
-				]);
-				const devices = Array.isArray(deviceResponse) ? deviceResponse : (deviceResponse.devices ?? []);
-				return { name, displayName, devices, policy };
-			})
-	);
+	const [deviceResponse, policy] = await Promise.all([
+		getJson<DeviceResponse>(defaultTailnetPath('devices'), token),
+		getJson<Tailnet['policy']>(defaultTailnetPath('acl'), token)
+	]);
+	const devices = Array.isArray(deviceResponse) ? deviceResponse : (deviceResponse.devices ?? []);
+	return { name: DEFAULT_TAILNET, displayName: 'Default tailnet', devices, policy };
 }

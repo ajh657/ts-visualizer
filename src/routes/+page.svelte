@@ -4,36 +4,32 @@
 	import '@xyflow/svelte/dist/style.css';
 	import { buildFlowGraph, type FlowNode, type Tailnet } from '#lib/visualization';
 
-	let tailnets = $state<Tailnet[]>([]);
-	let selectedName = $state('');
+	let tailnet = $state<Tailnet | null>(null);
 	let loading = $state(true);
 	let error = $state('');
 	let nodes = $state<FlowNode[]>([]);
 	let edges = $state<Edge[]>([]);
 
-	const selectedTailnet = $derived(tailnets.find(({ name }) => name === selectedName));
-
 	onMount(async () => {
 		try {
-			const response = await fetch('/api/tailnets');
+			const response = await fetch('/api/tailnet');
 			const result = await response.json();
-			if (!response.ok) throw new Error(result.error ?? 'Unable to load tailnets.');
-			tailnets = result;
-			selectedName = tailnets[0]?.name ?? '';
+			if (!response.ok) throw new Error(result.error ?? 'Unable to load the default tailnet.');
+			tailnet = result;
 		} catch (cause) {
-			error = cause instanceof Error ? cause.message : 'Unable to load tailnets.';
+			error = cause instanceof Error ? cause.message : 'Unable to load the default tailnet.';
 		} finally {
 			loading = false;
 		}
 	});
 
 	$effect(() => {
-		if (!selectedTailnet) {
+		if (!tailnet) {
 			nodes = [];
 			edges = [];
 			return;
 		}
-		({ nodes, edges } = buildFlowGraph(selectedTailnet));
+		({ nodes, edges } = buildFlowGraph(tailnet));
 	});
 </script>
 
@@ -41,7 +37,7 @@
 	<title>Tailnet Flow</title>
 	<meta
 		name="description"
-		content="Visualize Tailscale devices, access policy, and tags across your tailnets."
+		content="Visualize Tailscale devices, access policy, and tags in your default tailnet."
 	/>
 </svelte:head>
 
@@ -53,17 +49,8 @@
 			<h1>Tailnet Flow</h1>
 			<p class="subtitle">See how devices connect through your access policy.</p>
 		</div>
-		{#if tailnets.length > 1}
-			<label>
-				<span>Tailnet</span>
-				<select bind:value={selectedName} aria-label="Select tailnet">
-					{#each tailnets as tailnet (tailnet.name)}
-						<option value={tailnet.name}>{tailnet.displayName ?? tailnet.name}</option>
-					{/each}
-				</select>
-			</label>
-		{:else if selectedTailnet}
-			<div class="tailnet-badge">{selectedTailnet.displayName ?? selectedTailnet.name}</div>
+		{#if tailnet}
+			<div class="tailnet-badge">{tailnet.displayName ?? 'Default tailnet'}</div>
 		{/if}
 	</header>
 
@@ -78,12 +65,12 @@
 		<div class="status-card" role="status">Connecting to Tailscale…</div>
 	{:else if error}
 		<div class="status-card error" role="alert">
-			<strong>Couldn’t load your tailnets</strong>
+			<strong>Couldn’t load the default tailnet</strong>
 			<p>{error}</p>
 			<p>Check your app credentials and Tailscale OAuth client configuration.</p>
 		</div>
-	{:else if !selectedTailnet}
-		<div class="status-card">No accessible tailnets were found for this OAuth client.</div>
+	{:else if !tailnet}
+		<div class="status-card">The default tailnet could not be loaded.</div>
 	{:else}
 		<div class="column-labels" aria-hidden="true">
 			<span>DEVICES</span>
@@ -96,7 +83,7 @@
 				<MiniMap pannable zoomable />
 				<Controls />
 			</SvelteFlow>
-			{#if selectedTailnet.devices.length === 0}
+			{#if tailnet.devices.length === 0}
 				<div class="empty-overlay">No devices found in this tailnet.</div>
 			{/if}
 		</div>
@@ -179,16 +166,6 @@
 		gap: 6px;
 		color: #91a4be;
 		font-size: 11px;
-	}
-
-	select {
-		min-width: 190px;
-		padding: 9px 34px 9px 12px;
-		border: 1px solid #263852;
-		border-radius: 8px;
-		background: #111d2e;
-		color: #e7eefb;
-		font: inherit;
 	}
 
 	.tailnet-badge {
@@ -353,7 +330,6 @@
 			flex-wrap: wrap;
 		}
 
-		header label,
 		.tailnet-badge {
 			margin-left: 66px;
 		}

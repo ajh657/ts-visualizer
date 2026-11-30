@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { buildFlowGraph } from '../src/lib/visualization.ts';
+import { DEFAULT_TAILNET, defaultTailnetPath } from '../src/lib/server/tailnet-paths.ts';
+
+test('uses only the Tailscale default tailnet device and ACL endpoints', () => {
+	assert.equal(DEFAULT_TAILNET, '-');
+	assert.deepEqual(
+		[defaultTailnetPath('devices'), defaultTailnetPath('acl')],
+		['/tailnet/-/devices', '/tailnet/-/acl']
+	);
+});
 
 test('builds a device-to-policy-to-device graph and includes policy tags', () => {
 	const tailnet = {

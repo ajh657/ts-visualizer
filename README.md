@@ -8,7 +8,7 @@ A SvelteKit dashboard that visualizes Tailscale devices and the ACL rules and ta
 2. Copy `.env.example` to `.env` and set the variables:
    - `APP_USERNAME` and `APP_PASSWORD` protect the dashboard. Use HTTPS or serve it only on a trusted network.
    - `TAILSCALE_OAUTH_CLIENT_ID` and `TAILSCALE_OAUTH_CLIENT_SECRET` are the OAuth client credentials.
-   - `TAILSCALE_TAILNETS` is an optional comma-separated list of tailnet names. If omitted, the app requests the tailnets visible to the OAuth client. An OAuth client only grants access to the tailnets authorized for that client.
+   - The app uses the default tailnet associated with the OAuth client; it does not enumerate organization tailnets.
    - `TAILSCALE_OAUTH_SCOPES` optionally overrides the requested scopes. The default is `devices:core:read policy_file:read`.
    - `TAILSCALE_DEBUG=true` enables server-side request timing/status and sanitized result-summary logs. Tokens, credentials, device data, and policy contents are never logged.
 
