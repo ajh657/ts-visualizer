@@ -1,9 +1,9 @@
 import type { Handle } from '@sveltejs/kit/hooks';
-import { env } from '#lib/server/env';
+import { APP_PASSWORD, APP_USERNAME } from '$app/env/private';
 
 export const handle: Handle = async ({ event, resolve }) => {
-	const username = env.APP_USERNAME;
-	const password = env.APP_PASSWORD;
+	const username = APP_USERNAME;
+	const password = APP_PASSWORD;
 	if (!username || !password) {
 		return new Response('Set APP_USERNAME and APP_PASSWORD before exposing this dashboard.', {
 			status: 503,

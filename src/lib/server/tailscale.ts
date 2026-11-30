@@ -1,4 +1,9 @@
-import { env } from '#lib/server/env';
+import {
+	TAILSCALE_OAUTH_CLIENT_ID,
+	TAILSCALE_OAUTH_CLIENT_SECRET,
+	TAILSCALE_OAUTH_SCOPES,
+	TAILSCALE_TAILNETS
+} from '$app/env/private';
 import type { Tailnet } from '#lib/visualization';
 
 const API_BASE = 'https://api.tailscale.com/api/v2';
@@ -8,8 +13,8 @@ type CachedToken = { value: string; expiresAt: number };
 let cachedToken: CachedToken | undefined;
 
 async function getAccessToken(): Promise<string> {
-	const clientId = env.TAILSCALE_OAUTH_CLIENT_ID;
-	const clientSecret = env.TAILSCALE_OAUTH_CLIENT_SECRET;
+	const clientId = TAILSCALE_OAUTH_CLIENT_ID;
+	const clientSecret = TAILSCALE_OAUTH_CLIENT_SECRET;
 	if (!clientId || !clientSecret) {
 		throw new Error('Set TAILSCALE_OAUTH_CLIENT_ID and TAILSCALE_OAUTH_CLIENT_SECRET to connect.');
 	}
@@ -22,7 +27,7 @@ async function getAccessToken(): Promise<string> {
 			client_id: clientId,
 			client_secret: clientSecret,
 			grant_type: 'client_credentials',
-			scope: env.TAILSCALE_OAUTH_SCOPES || DEFAULT_SCOPES
+			scope: TAILSCALE_OAUTH_SCOPES || DEFAULT_SCOPES
 		}),
 		signal: AbortSignal.timeout(15_000)
 	});
@@ -51,7 +56,7 @@ type DeviceResponse = { devices?: Tailnet['devices'] } | Tailnet['devices'];
 
 export async function getTailnets(): Promise<Tailnet[]> {
 	const token = await getAccessToken();
-	const configuredNames = env.TAILSCALE_TAILNETS?.split(',').map((name) => name.trim()).filter(Boolean);
+	const configuredNames = TAILSCALE_TAILNETS?.split(',').map((name) => name.trim()).filter(Boolean);
 	const response = configuredNames?.length
 		? configuredNames
 		: await getJson<TailnetResponse>('/tailnets', token).then((result) =>
