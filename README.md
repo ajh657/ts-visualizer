@@ -1,56 +1,30 @@
-# sv
+# Tailnet Flow
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A SvelteKit dashboard that visualizes Tailscale devices and the ACL rules and tags that connect them. OAuth credentials and Tailscale API requests stay on the server. The dashboard requires HTTP Basic authentication and fails closed unless its app credentials are configured.
 
-## Creating a project
+## Configure
 
-If you're seeing this, you've probably already done this step. Congrats!
+1. Create a read-only OAuth client in the Tailscale admin console with device-read and policy-read permissions.
+2. Copy `.env.example` to `.env` and set the variables:
+   - `APP_USERNAME` and `APP_PASSWORD` protect the dashboard. Use HTTPS or serve it only on a trusted network.
+   - `TAILSCALE_OAUTH_CLIENT_ID` and `TAILSCALE_OAUTH_CLIENT_SECRET` are the OAuth client credentials.
+   - `TAILSCALE_TAILNETS` is an optional comma-separated list of tailnet names. If omitted, the app requests the tailnets visible to the OAuth client. An OAuth client only grants access to the tailnets authorized for that client.
+   - `TAILSCALE_OAUTH_SCOPES` optionally overrides the requested scopes. The default is `devices:core:read policy_file:read`.
 
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-npx sv@1.7.1 create --template minimal --types ts --no-install /home/runner/work/ts-visualizer/ts-visualizer
-```
-
-## Adding features
-
-Add features to your project with `sv add`:
+Install dependencies and run the app with Node.js 22 or later:
 
 ```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
-
-To create a production version of your app:
+Run the graph mapping tests and Svelte/TypeScript checks with:
 
 ```sh
-npm run build
+npm test
+npm run check
 ```
 
-You can preview the production build with `npm run preview`.
+`npm run build` creates the production build. Configure a deployment adapter and environment variables for your hosting platform.
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+The diagram puts every device on both sides, with matching policy rules in the center. Tags used by rules and their configured owners are shown with each rule. Lines indicate selectors matched by policy; green lines are allowed and red lines are denied. This is a policy visualization, not a report of current network connections.
