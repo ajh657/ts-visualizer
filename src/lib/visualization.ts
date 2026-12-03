@@ -205,7 +205,9 @@ export function buildFlowGraph(tailnet: Tailnet): { nodes: FlowNode[]; edges: Ed
 					source: `source:${device.id ?? deviceLabel(device)}`,
 					target: ruleId,
 					animated: allowed,
-					style: `stroke: ${allowed ? '#57c5a5' : '#e27075'}`
+					style: allowed
+						? 'stroke: #5a82de'
+						: 'stroke: #afacab; stroke-dasharray: 4 4'
 				});
 			}
 			if (destinations.some((selector) => deviceMatches(selector, device, tailnet.policy))) {
@@ -215,7 +217,9 @@ export function buildFlowGraph(tailnet: Tailnet): { nodes: FlowNode[]; edges: Ed
 					source: ruleId,
 					target: `target:${device.id ?? deviceLabel(device)}`,
 					animated: allowed,
-					style: `stroke: ${allowed ? '#57c5a5' : '#e27075'}`
+					style: allowed
+						? 'stroke: #5a82de'
+						: 'stroke: #afacab; stroke-dasharray: 4 4'
 				});
 			}
 		});

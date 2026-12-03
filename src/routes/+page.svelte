@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Background, Controls, MiniMap, SvelteFlow, type Edge } from '@xyflow/svelte';
+	import { Background, SvelteFlow, type Edge } from '@xyflow/svelte';
 	import '@xyflow/svelte/dist/style.css';
 	import { buildFlowGraph, type FlowNode, type Tailnet } from '#lib/visualization';
 
@@ -43,7 +43,20 @@
 
 <main>
 	<header>
-		<div class="brand-mark" aria-hidden="true">T</div>
+		<div class="brand-lockup">
+			<svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+				<circle cx="6" cy="6" r="3" />
+				<circle cx="18" cy="6" r="3" />
+				<circle cx="30" cy="6" r="3" />
+				<circle cx="6" cy="18" r="3" />
+				<circle cx="18" cy="18" r="3" />
+				<circle cx="30" cy="18" r="3" />
+				<circle cx="6" cy="30" r="3" />
+				<circle cx="18" cy="30" r="3" />
+				<circle cx="30" cy="30" r="3" />
+			</svg>
+			<span>Tailscale</span>
+		</div>
 		<div class="heading">
 			<p class="eyebrow">NETWORK OVERVIEW</p>
 			<h1>Tailnet Flow</h1>
@@ -79,7 +92,7 @@
 		</div>
 		<div class="flow-shell">
 			<SvelteFlow {nodes} {edges} fitView minZoom={0.25} maxZoom={1.5} nodesDraggable={false} nodesConnectable={false}>
-				<Background patternColor="#20314b" gap={20} />
+				<Background patternColor="#DAD6D5" gap={20} />
 			</SvelteFlow>
 			{#if tailnet.devices.length === 0}
 				<div class="empty-overlay">No devices found in this tailnet.</div>
@@ -93,16 +106,27 @@
 </main>
 
 <style>
+	:global(:root) {
+		--gray-900: #1f1e1e;
+		--gray-600: #444342;
+		--gray-500: #706e6d;
+		--gray-400: #afacab;
+		--gray-300: #dad6d5;
+		--gray-200: #eeebea;
+		--gray-0: #faf9f8;
+		--blue-400: #5a82de;
+	}
+
 	:global(*) {
 		box-sizing: border-box;
 	}
 
 	:global(body) {
 		margin: 0;
-		background: #0b1220;
-		color: #e7eefb;
+		background: var(--gray-0);
+		color: var(--gray-900);
 		font-family:
-			Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+			Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 	}
 
 	main {
@@ -114,21 +138,25 @@
 	header {
 		display: flex;
 		align-items: center;
-		gap: 18px;
-		min-height: 76px;
+		gap: 24px;
+		min-height: 88px;
+	}
+
+	.brand-lockup {
+		display: grid;
+		grid-template-columns: 36px auto;
+		align-items: center;
+		gap: 10px;
+		color: var(--gray-900);
+		font-size: 16px;
+		font-weight: 500;
+		letter-spacing: -0.02em;
 	}
 
 	.brand-mark {
-		display: grid;
-		width: 48px;
-		height: 48px;
-		place-items: center;
-		border: 1px solid #295b96;
-		border-radius: 14px;
-		background: linear-gradient(145deg, #173b63, #12223a);
-		color: #7bc5ff;
-		font-size: 24px;
-		font-weight: 800;
+		width: 36px;
+		height: 36px;
+		fill: var(--blue-400);
 	}
 
 	.heading {
@@ -137,9 +165,9 @@
 
 	.eyebrow,
 	.column-labels {
-		color: #7990ad;
+		color: var(--gray-500);
 		font-size: 10px;
-		font-weight: 750;
+		font-weight: 500;
 		letter-spacing: 0.16em;
 	}
 
@@ -150,34 +178,33 @@
 	h1 {
 		margin: 0;
 		font-size: 25px;
+		font-weight: 500;
 		letter-spacing: -0.035em;
 	}
 
 	.subtitle {
 		margin: 4px 0 0;
-		color: #91a4be;
+		color: var(--gray-600);
 		font-size: 13px;
 	}
 
 	.tailnet-badge {
-		padding: 9px 12px;
-		border: 1px solid #263852;
-		border-radius: 8px;
-		background: #111d2e;
-		color: #bdcbe0;
+		padding: 8px 10px;
+		border: 1px solid var(--gray-300);
+		border-radius: 6px;
+		background: var(--gray-200);
+		color: var(--gray-600);
 		font-size: 12px;
 	}
 
 	.legend {
 		display: flex;
 		align-items: center;
-		gap: 25px;
-		margin: 34px 0 14px;
-		padding: 13px 16px;
-		border: 1px solid #1c2a3e;
-		border-radius: 10px;
-		background: #101a2a;
-		color: #a9bad0;
+		gap: 24px;
+		margin: 32px 0 14px;
+		padding: 12px 0;
+		border-bottom: 1px solid var(--gray-300);
+		color: var(--gray-600);
 		font-size: 12px;
 	}
 
@@ -194,32 +221,30 @@
 	}
 
 	.device-dot {
-		background: #56b5ed;
-		box-shadow: 0 0 12px #56b5ed77;
+		background: var(--gray-900);
 	}
 
 	.policy-dot {
-		background: #a890ff;
-		box-shadow: 0 0 12px #a890ff77;
+		background: var(--gray-400);
 	}
 
 	.direction {
 		margin-left: auto;
-		color: #72d9bd;
+		color: var(--blue-400);
 	}
 
 	.direction span {
 		width: 24px;
-		border-top: 2px solid #54c9a7;
+		border-top: 2px solid var(--blue-400);
 	}
 
 	.blocked {
-		color: #e58b91;
+		color: var(--gray-500);
 	}
 
 	.blocked span {
 		width: 24px;
-		border-top: 2px solid #e27075;
+		border-top: 2px dashed var(--gray-400);
 	}
 
 	.column-labels {
@@ -234,61 +259,49 @@
 		height: min(68vh, 700px);
 		min-height: 440px;
 		overflow: hidden;
-		border: 1px solid #1c2a3e;
-		border-radius: 12px;
-		background: radial-gradient(ellipse at 50% 45%, #111f33 0%, #0c1524 70%);
+		border: 1px solid var(--gray-300);
+		border-radius: 8px;
+		background: var(--gray-0);
 	}
 
 	:global(.svelte-flow__node) {
 		white-space: pre-line;
-		border: 1px solid #2b5072;
-		border-radius: 10px;
-		background: #142a40;
-		color: #e1eefb;
+		border: 1px solid var(--gray-300);
+		border-radius: 6px;
+		background: var(--gray-0);
+		color: var(--gray-900);
 		font-size: 12px;
-		box-shadow: 0 8px 24px #02071155;
+		box-shadow: 0 2px 8px #1f1e1e12;
 	}
 
 	:global(.svelte-flow__node-input),
 	:global(.svelte-flow__node-output) {
-		border-color: #28648c;
-		background: linear-gradient(110deg, #173a53, #13273c);
+		border-color: var(--gray-300);
+		background: var(--gray-0);
 	}
 
 	:global(.svelte-flow__node-default) {
-		border-color: #6555a3;
-		background: linear-gradient(130deg, #342c58, #252443);
-		color: #eeeaff;
+		border-color: var(--gray-400);
+		background: var(--gray-200);
+		color: var(--gray-900);
 	}
 
 	:global(.svelte-flow__edge-path) {
-		stroke: #57c5a5;
 		stroke-width: 1.8;
-	}
-
-	:global(.svelte-flow__controls button) {
-		border-bottom-color: #293b53;
-		background: #152338;
-		color: #d7e5f7;
-		fill: #d7e5f7;
-	}
-
-	:global(.svelte-flow__minimap) {
-		background: #142238;
 	}
 
 	.status-card {
 		margin-top: 34px;
 		padding: 32px;
-		border: 1px solid #263852;
-		border-radius: 12px;
-		background: #101a2a;
-		color: #b6c6dc;
+		border: 1px solid var(--gray-300);
+		border-radius: 8px;
+		background: var(--gray-0);
+		color: var(--gray-600);
 		text-align: center;
 	}
 
 	.status-card.error {
-		color: #f0c2ba;
+		color: var(--gray-900);
 	}
 
 	.status-card p {
@@ -300,13 +313,13 @@
 		inset: 0;
 		display: grid;
 		place-items: center;
-		color: #91a4be;
+		color: var(--gray-500);
 		pointer-events: none;
 	}
 
 	.flow-note {
 		margin: 13px 0 0;
-		color: #70849f;
+		color: var(--gray-500);
 		font-size: 11px;
 		text-align: center;
 	}
@@ -319,10 +332,11 @@
 
 		header {
 			flex-wrap: wrap;
+			gap: 14px;
 		}
 
 		.tailnet-badge {
-			margin-left: 66px;
+			margin-left: 46px;
 		}
 
 		.legend {

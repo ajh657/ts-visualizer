@@ -28,4 +28,4 @@ npm run check
 
 `npm run build` creates the production build. Configure a deployment adapter and environment variables for your hosting platform.
 
-The diagram puts every device on both sides, with matching policy rules in the center. Tags used by rules and their configured owners are shown with each rule. Lines indicate selectors matched by policy; green lines are allowed and red lines are denied. This is a policy visualization, not a report of current network connections.
+The diagram puts every device on both sides, with matching policy rules in the center. Tags used by rules and their configured owners are shown with each rule. Lines indicate selectors matched by policy; blue lines are allowed and gray dashed lines are denied. This is a policy visualization, not a report of current network connections.
