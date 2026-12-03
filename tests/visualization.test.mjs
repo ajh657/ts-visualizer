@@ -31,6 +31,7 @@ test('builds a device-to-policy-to-device graph and includes policy tags', () =>
 			['rule:0', 'target:server']
 		]
 	);
+	assert.ok(edges.every(({ style }) => style.includes('#5a82de')));
 	assert.match(nodes.find(({ id }) => id === 'rule:0')?.data.label ?? '', /Tags: tag:engineering, tag:production/);
 });
 
@@ -53,7 +54,12 @@ test('matches IPv4 CIDR selectors and marks denied rules', () => {
 	});
 
 	assert.equal(edges.length, 2);
-	assert.ok(edges.every(({ style, animated }) => style.includes('#e27075') && !animated));
+	assert.ok(
+		edges.every(
+			({ style, animated }) =>
+				style.includes('#afacab') && style.includes('stroke-dasharray: 4 4') && !animated
+		)
+	);
 });
 
 test('matches IPv6 CIDRs, member selectors, and both ACL and grant policies', () => {
