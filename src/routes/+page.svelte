@@ -78,10 +78,8 @@
 			<span>DEVICES</span>
 		</div>
 		<div class="flow-shell">
-			<SvelteFlow {nodes} {edges} fitView minZoom={0.25} maxZoom={1.5}>
+			<SvelteFlow {nodes} {edges} fitView minZoom={0.25} maxZoom={1.5} nodesDraggable={false} nodesConnectable={false}>
 				<Background patternColor="#20314b" gap={20} />
-				<MiniMap pannable zoomable />
-				<Controls />
 			</SvelteFlow>
 			{#if tailnet.devices.length === 0}
 				<div class="empty-overlay">No devices found in this tailnet.</div>
