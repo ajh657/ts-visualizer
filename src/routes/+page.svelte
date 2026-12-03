@@ -43,20 +43,7 @@
 
 <main>
 	<header>
-		<div class="brand-lockup">
-			<svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
-				<circle cx="6" cy="6" r="3" />
-				<circle cx="18" cy="6" r="3" />
-				<circle cx="30" cy="6" r="3" />
-				<circle cx="6" cy="18" r="3" />
-				<circle cx="18" cy="18" r="3" />
-				<circle cx="30" cy="18" r="3" />
-				<circle cx="6" cy="30" r="3" />
-				<circle cx="18" cy="30" r="3" />
-				<circle cx="30" cy="30" r="3" />
-			</svg>
-			<span>Tailscale</span>
-		</div>
+		<img class="brand-mark" src="/Tailscale_logo_blk_rgb.svg" alt="Tailscale" />
 		<div class="heading">
 			<p class="eyebrow">NETWORK OVERVIEW</p>
 			<h1>Tailnet Flow</h1>
@@ -142,21 +129,10 @@
 		min-height: 88px;
 	}
 
-	.brand-lockup {
-		display: grid;
-		grid-template-columns: 36px auto;
-		align-items: center;
-		gap: 10px;
-		color: var(--gray-900);
-		font-size: 16px;
-		font-weight: 500;
-		letter-spacing: -0.02em;
-	}
-
 	.brand-mark {
-		width: 36px;
+		width: 186px;
 		height: 36px;
-		fill: var(--blue-400);
+		object-fit: contain;
 	}
 
 	.heading {
